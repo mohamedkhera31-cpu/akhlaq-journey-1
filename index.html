@@ -2014,11 +2014,7 @@
       }, [state.cloudSettings]);
 
       if (printCfg) {
-        const st = state.students.find((s) => s.id === printCfg.sid) || state.students[0];
-        return <PrintableView mode={printCfg.mode} student={st} monthNum={printCfg.month} onClose={() => setPrintCfg(null)} />;
-      }
-
-      const allLessons = useMemo(() => {
+       const allLessons = useMemo(() => {
         const list = [];
         CURRICULUM.forEach((w) => {
           list.push({ id: w.l1.id, week: w.week, num: 1, value: w.value, title: w.l1.title });
@@ -2045,6 +2041,10 @@
         return Math.round(sum / state.students.length);
       }, [state.students, state.progress]);
 
+      if (printCfg) {
+        const st = state.students.find((s) => s.id === printCfg.sid) || state.students[0];
+        return <PrintableView mode={printCfg.mode} student={st} monthNum={printCfg.month} onClose={() => setPrintCfg(null)} />;
+      }
       const handleAddStudent = (e) => {
         e.preventDefault();
         if (!newSt.name.trim()) return;
